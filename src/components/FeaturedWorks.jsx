@@ -2,51 +2,57 @@ import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
 
 export default function FeaturedWorks({ limit = 3 }) {
-  const featured = projects.filter((p) => p.featured).slice(0, limit);
+  const featured = projects.filter((project) => project.featured).slice(0, limit);
 
   return (
-    <section className="py-5">
+    <section className="content-section featured-works-section">
       <div className="container">
-        <div className="d-flex align-items-end justify-content-between mb-3">
-          <h2 className="section-title mb-0">Featured works</h2>
-          <Link className="link-primary text-decoration-none" to="/works">
-            View all →
+        <div className="section-heading section-heading--split">
+          <div>
+            <p className="eyebrow">Selected work</p>
+            <h2>Maps, interfaces, and spatial systems.</h2>
+          </div>
+          <Link className="section-link" to="/works">
+            All projects <i className="bi bi-arrow-right" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="row g-3">
-          {featured.map((p, idx) => (
-            <div className={idx === 0 ? "col-12" : "col-12 col-md-6"} key={p.slug}>
-              <div className="card card-hover h-100">
-                {p.cover ? (
-                  <img
-                    src={p.cover}
-                    className={idx === 0 ? "img-fluid rounded-top" : "card-img-top"}
-                    alt={p.title}
-                    style={idx === 0 ? { maxHeight: 260, objectFit: "cover" } : { maxHeight: 220, objectFit: "cover" }}
-                  />
-                ) : null}
-
-                <div className="card-body">
-                  <div className="d-flex flex-wrap gap-2 mb-2">
-                    <span className="badge text-bg-light">{p.type}</span>
-                    <span className="text-secondary small">{p.year}</span>
-                    {p.role ? <span className="text-secondary small">· {p.role}</span> : null}
-                  </div>
-
-                  <h3 className="h5">{p.title}</h3>
-                  <p className="text-secondary mb-3">{p.description}</p>
-
-                  {/* 关键：跳到同一个详情页 */}
-                  <Link className="btn btn-sm btn-primary" to={`/works/${p.slug}`}>
-                    Details
-                  </Link>
-                </div>
+        <div className="featured-works-grid">
+          {featured.map((project, index) => (
+            <Link
+              className={`project-card ${
+                index === 0 ? "project-card--lead" : ""
+              }`}
+              to={`/works/${project.slug}`}
+              key={project.slug}
+            >
+              <div className="project-card__media">
+                <img
+                  src={project.cover}
+                  alt={project.title}
+                  style={{
+                    objectPosition: project.coverPosition || "center"
+                  }}
+                  loading={index === 0 ? "eager" : "lazy"}
+                />
+                <span className="project-card__type">{project.type}</span>
               </div>
-            </div>
+
+              <div className="project-card__body">
+                <div className="project-card__meta">
+                  <span>{project.year}</span>
+                  <span>{project.role}</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <span className="project-card__cta">
+                  View project
+                  <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
-
       </div>
     </section>
   );

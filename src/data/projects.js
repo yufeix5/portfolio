@@ -24,8 +24,70 @@ import la2 from "../assets/img/folk.jpg";
 import ukiyoInspo from "../assets/img/custom-map-style/Inspiration_board.jpg";
 import ukiyoStyle from "../assets/img/custom-map-style/map-style.png";
 
+import nycExplorerOverview from "../assets/img/nyc-context/explorer-overview.jpg";
+import nycExplorerRanking from "../assets/img/nyc-context/explorer-ranking.jpg";
+import nycExplorerDetail from "../assets/img/nyc-context/explorer-building-detail.jpg";
+import nycExplorerMobile from "../assets/img/nyc-context/explorer-mobile.jpg";
+import nycCoverageMap from "../assets/img/nyc-context/coverage-map.png";
+
 // ---- projects ----
 export const projects = [
+  {
+    slug: "nyc-rental-context-explorer",
+    title: "NYC Rental Context Explorer",
+    year: "2026",
+    type: "Decision Support",
+    role: "Designer & Full-stack Developer",
+    lab: "GEOG 778 · UW–Madison",
+    description:
+      "A plain-language rental search that turns a 10,068-listing snapshot and layered open data into ranked, explainable building recommendations.",
+    cover: nycExplorerOverview,
+    coverPosition: "center top",
+    featured: true,
+    blogSlug: "designing-nyc-rental-context-explorer",
+    images: [
+      nycExplorerOverview,
+      nycExplorerRanking,
+      nycExplorerDetail,
+      nycCoverageMap,
+      nycExplorerMobile
+    ],
+    imageLayouts: ["wide", "wide", "wide", "wide", "portrait"],
+    imageCaptions: [
+      "The explorer pairs an editable natural-language request with a ranked building list and a context-rich map.",
+      "A parsed request becomes visible, editable search criteria. Every result exposes why it matched.",
+      "The building sheet turns walkability, commute, 311 reports, flood exposure, and neighborhood burden into evidence.",
+      "Listing coverage across NYC shows where recommendations can and cannot be made from the snapshot.",
+      "The interface reflows into a mobile-first reading order: request, map, criteria, then results."
+    ],
+    links: [],
+    facts: [
+      { value: "10,068", label: "rental listings" },
+      { value: "3,631", label: "buildings scored" },
+      { value: "8+", label: "context layers" },
+      { value: "445", label: "station complexes" }
+    ],
+    tools: [
+      "React",
+      "Leaflet",
+      "FastAPI",
+      "PostgreSQL",
+      "PostGIS",
+      "OpenStreetMap",
+      "MTA GTFS",
+      "OpenAI API",
+      "Docker"
+    ],
+    writeup: `
+      Rent is only one part of choosing a place to live. Transit access, commute time, street noise, flood exposure, nearby parks, groceries, and the burden carried by a neighborhood all shape what a listing actually costs in daily life. Most rental search products either hide that context or flatten it into an opaque score.
+
+      NYC Rental Context Explorer starts with a plain-language request such as “quiet 1 bedroom under $4,000, at most 30 minutes by subway to Grand Central, near a park.” It converts that request into visible, editable criteria, resolves ambiguous place names instead of guessing, and ranks rental buildings against a transparent weighted score. Each recommendation opens into a building-level evidence sheet, so users can inspect the trade-offs rather than trust a black box.
+
+      The project combines a RentCast listing snapshot with MTA service, pedestrian networks, 311 service requests, reported crime, flood exposure, parks, grocery stores, and neighborhood context. PostgreSQL and PostGIS support the spatial analysis; OpenStreetMap and GTFS graphs estimate walking and door-to-door commute times. A constrained language model handles request parsing, while deterministic code resolves places and computes every score.
+
+      The interface is intentionally calm and evidence-first. A two-pane layout keeps the request and ranked list beside the map, and a restrained palette distinguishes confidence, caution, and uncertainty. On mobile, the experience changes reading order rather than trying to shrink the desktop tool. The result is a reproducible, Docker-based workflow that supports a rental decision instead of pretending to automate it.
+    `
+  },
   {
     slug: "alpine-ridgeline",
     title: "Alpine Ridgeline Joyplot Visualization",
@@ -58,6 +120,7 @@ export const projects = [
     year: "2025",
     type: "Web Map",
     role: "Designer & Developer",
+    blogSlug: "beyond-rent-burden",
     description:
       "An interactive index integrating housing, transportation, and income to measure urban living burden across NYC neighborhoods.",
     cover: tlbi1,

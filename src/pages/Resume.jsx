@@ -1,115 +1,224 @@
+import headshot from "../assets/img/headshot.jpg";
+
 export default function Resume() {
+  const skills = [
+    "ArcGIS",
+    "QGIS",
+    "Mapbox GL JS",
+    "Leaflet",
+    "PostGIS",
+    "Python",
+    "SQL",
+    "TypeScript",
+    "React",
+    "Svelte",
+    "Docker"
+  ];
+
   return (
-    <div className="py-5">
-      <div className="container">
-        <div className="row g-4">
+    <div className="about-page">
+      <header className="page-hero about-hero">
+        <div className="container">
+          <div className="row g-5 align-items-end">
+            <div className="col-12 col-lg-7">
+              <p className="eyebrow">About &amp; contact</p>
+              <h1 className="page-title">
+                I map the systems behind everyday <em>decisions.</em>
+              </h1>
+              <p className="page-lead">
+                Cartography &amp; GIS graduate student at UW–Madison, working at
+                the intersection of spatial analysis, data engineering, and
+                interface design.
+              </p>
+              <div className="hero-actions">
+                <a
+                  className="btn-brand"
+                  href={`${import.meta.env.BASE_URL}file/Yufei_Xia.pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View resume (PDF)
+                  <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                </a>
+                <a className="btn-ghost" href="mailto:yxia56@wisc.edu">
+                  yxia56@wisc.edu
+                </a>
+              </div>
+            </div>
 
-          {/* LEFT: summary card */}
-          <div className="col-12 col-lg-4">
-            <div className="card shadow-sm">
-              <div className="card-body">
-                <h1 className="h4 mb-1">Yufei Xia</h1>
-                <p className="text-secondary mb-3">Madison, WI</p>
-
-                <div className="d-grid gap-2">
-                  {/* 正确的下载方式 */}
-                  <a
-                    className="btn btn-primary"
-                    href={`${import.meta.env.BASE_URL}file/Yufei_Xia.pdf`}
-                  >
-                    View Resume (PDF)
-                  </a>
-
-                  <a
-                    className="btn btn-outline-secondary"
-                    href="mailto:yxia56@wisc.edu"
-                  >
-                    Email: yxia56@wisc.edu
-                  </a>
-                </div>
-
-                <hr className="my-4" />
-
-                <h2 className="h6">Skills</h2>
-                <div className="d-flex flex-wrap gap-2">
-                  {[
-                    "ArcGIS",
-                    "QGIS",
-                    "Mapbox GL JS",
-                    "PostGIS",
-                    "Python",
-                    "SQL",
-                    "TypeScript",
-                    "React",
-                    "Svelte"
-                  ].map((s) => (
-                    <span key={s} className="badge text-bg-light">
-                      {s}
-                    </span>
-                  ))}
+            <div className="col-12 col-lg-5">
+              <div className="bio-card">
+                <img src={headshot} alt="Yufei Xia" />
+                <div className="bio-card__caption">
+                  <div>
+                    <strong>Yufei Xia</strong>
+                    <span>Madison, Wisconsin</span>
+                  </div>
+                  <span className="status-pill">
+                    <i aria-hidden="true" /> Open to opportunities
+                  </span>
                 </div>
               </div>
             </div>
           </div>
-
-          {/* RIGHT: content */}
-          <div className="col-12 col-lg-8">
-            <h2 className="section-title">Bio</h2>
-            <p className="text-secondary">
-              I'm a Cartography & GIS graduate student at UW-Madison, interested in
-              interactive web mapping, spatial databases, and building data
-              pipelines for decision-making.
-            </p>
-
-            <h2 className="section-title mt-4">Education</h2>
-
-            <div className="card mb-3">
-              <div className="card-body">
-                <div className="d-flex flex-wrap justify-content-between gap-2">
-                  <div className="fw-semibold">
-                    University of Wisconsin-Madison
-                  </div>
-                  <div className="text-secondary small">
-                    Jan 2025 - Dec 2026
-                  </div>
-                </div>
-                <div className="text-secondary">
-                  M.S. in Cartography & GIS
-                </div>
-              </div>
-            </div>
-
-            <div className="card">
-              <div className="card-body">
-                <div className="d-flex flex-wrap justify-content-between gap-2">
-                  <div className="fw-semibold">
-                    University of Washington
-                  </div>
-                  <div className="text-secondary small">
-                    Sept 2019 - Jun 2023
-                  </div>
-                </div>
-                <div className="text-secondary">
-                  B.A. in Geography: Data Science
-                </div>
-              </div>
-            </div>
-
-            <h2 className="section-title mt-4">Contact</h2>
-            <ul className="list-unstyled text-secondary mb-0">
-              <li>
-                <i className="bi bi-envelope me-2" />
-                yxia56@wisc.edu
-              </li>
-              <li>
-                <i className="bi bi-geo-alt me-2" />
-                Madison, WI
-              </li>
-            </ul>
-          </div>
-
         </div>
-      </div>
+      </header>
+
+      <section className="about-content">
+        <div className="container">
+          <div className="row g-5">
+            <div className="col-12 col-lg-7">
+              <section className="about-section">
+                <p className="eyebrow">Bio</p>
+                <h2>From messy spatial data to useful interfaces.</h2>
+                <div className="project-prose">
+                  <p>
+                    I&apos;m a Cartography &amp; GIS graduate student at the
+                    University of Wisconsin–Madison. My work moves between
+                    spatial databases, reproducible pipelines, cartographic
+                    design, and interactive web mapping.
+                  </p>
+                  <p>
+                    I care about tools that make analytical decisions easier to
+                    inspect: maps that reveal assumptions, interfaces that show
+                    uncertainty, and systems that support judgment rather than
+                    replace it.
+                  </p>
+                </div>
+              </section>
+
+              <section className="about-section">
+                <p className="eyebrow">Education</p>
+                <div className="timeline">
+                  <article className="timeline-item">
+                    <div className="timeline-date">2025–2026</div>
+                    <div>
+                      <h3>University of Wisconsin–Madison</h3>
+                      <p>M.S. in Cartography &amp; GIS</p>
+                    </div>
+                  </article>
+                  <article className="timeline-item">
+                    <div className="timeline-date">2019–2023</div>
+                    <div>
+                      <h3>University of Washington</h3>
+                      <p>B.A. in Geography: Data Science</p>
+                    </div>
+                  </article>
+                </div>
+              </section>
+
+              <section className="about-section">
+                <p className="eyebrow">Experience</p>
+                <div className="timeline">
+                  <article className="timeline-item">
+                    <div className="timeline-date">Jul 2026–Present</div>
+                    <div>
+                      <h3>TPM Intern · Lightwheel</h3>
+                      <p className="timeline-location">
+                        Shanghai, China · Embodied AI data &amp; evaluation
+                        platform
+                      </p>
+                      <ul className="timeline-highlights">
+                        <li>
+                          Align algorithm and engineering teams on module
+                          interfaces, input/output definitions, API
+                          specifications, and quality requirements; coordinate
+                          integration, validation, and production launch.
+                        </li>
+                        <li>
+                          Investigate data production and delivery issues,
+                          identify root causes, define remediation plans, and
+                          drive cross-functional owners to closure.
+                        </li>
+                        <li>
+                          Track project milestones, risks, and requirement
+                          changes, escalating blockers and facilitating timely
+                          decisions.
+                        </li>
+                        <li>
+                          Translate business needs into toolchain upgrades while
+                          maintaining data definitions, version control, and
+                          data governance standards.
+                        </li>
+                      </ul>
+                    </div>
+                  </article>
+                  <article className="timeline-item">
+                    <div className="timeline-date">Summer 2025</div>
+                    <div>
+                      <h3>Data Engineering Intern · United Nations</h3>
+                      <p>
+                        Built reproducible analytical and geospatial pipelines,
+                        with a focus on validation, institutional memory, and
+                        decision-ready data products.
+                      </p>
+                    </div>
+                  </article>
+                  <article className="timeline-item">
+                    <div className="timeline-date">2022–2023</div>
+                    <div>
+                      <h3>Front-end Developer · Humanistic GIS Lab</h3>
+                      <p>
+                        Contributed to a nationwide LGBTQ+ spaces database and
+                        VGI platform spanning five decades of historical data.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </div>
+
+            <div className="col-12 col-lg-5">
+              <aside className="about-sidebar">
+                <section className="sidebar-panel">
+                  <p className="eyebrow">Toolkit</p>
+                  <div className="stack-list">
+                    {skills.map((skill) => (
+                      <span key={skill}>{skill}</span>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="sidebar-panel">
+                  <p className="eyebrow">Focus areas</p>
+                  <ul className="focus-list">
+                    <li>Decision-support cartography</li>
+                    <li>Spatial data engineering</li>
+                    <li>Web mapping interfaces</li>
+                    <li>Transit &amp; accessibility analysis</li>
+                    <li>Uncertainty communication</li>
+                  </ul>
+                </section>
+
+                <section className="sidebar-panel contact-panel">
+                  <p className="eyebrow">Contact</p>
+                  <h3>Let&apos;s work on something spatial.</h3>
+                  <a href="mailto:yxia56@wisc.edu">
+                    yxia56@wisc.edu
+                    <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                  </a>
+                  <div className="contact-links">
+                    <a
+                      href="https://github.com/yufeix5"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/yufei-xia-115b6a197"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      LinkedIn
+                    </a>
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

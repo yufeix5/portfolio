@@ -4,11 +4,14 @@ export default function NavBar() {
   return (
     <nav className="navbar navbar-expand-lg navbar-minimal sticky-top">
       <div className="container">
-        {/* Brand */}
-        <NavLink className="navbar-brand d-flex flex-column" to="/">
-          <span className="brand-title">Yufei's GIS Projects</span>
-          <span className="brand-subtitle">
-            An online portfolio of cartography, GIS, and data work
+        <NavLink className="navbar-brand portfolio-brand" to="/">
+          <span className="brand-mark" aria-hidden="true">
+            <span>Y</span>
+            <span>X</span>
+          </span>
+          <span className="brand-copy">
+            <span className="brand-title">Yufei Xia</span>
+            <span className="brand-subtitle">Cartography · GIS · Data</span>
           </span>
         </NavLink>
 
@@ -25,7 +28,7 @@ export default function NavBar() {
         </button>
 
         <div id="nav" className="collapse navbar-collapse">
-          <ul className="navbar-nav ms-auto gap-lg-3 align-items-lg-center">
+          <ul className="navbar-nav ms-auto align-items-lg-center">
             <li className="nav-item">
               <NavLink className="nav-link" to="/" end>
                 Home
@@ -33,12 +36,12 @@ export default function NavBar() {
             </li>
             <li className="nav-item">
               <NavLink className="nav-link" to="/works">
-                Works
+                Work
               </NavLink>
             </li>
             <li className="nav-item">
               <NavLink className="nav-link" to="/blog">
-                Blog
+                Writing
               </NavLink>
             </li>
             <li className="nav-item">
@@ -46,14 +49,13 @@ export default function NavBar() {
                 About
               </NavLink>
             </li>
-
-            <li className="nav-item">
+            <li className="nav-item nav-resume-item">
               <a
-                className="nav-link resume-link"
+                className="nav-link nav-resume"
                 href={`${import.meta.env.BASE_URL}file/Yufei_Xia.pdf`}
                 download
               >
-                Download Resume
+                Resume <i className="bi bi-arrow-down-right" aria-hidden="true" />
               </a>
             </li>
           </ul>

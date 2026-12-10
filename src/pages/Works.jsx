@@ -1,87 +1,104 @@
-import { Link } from "react-router-dom";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
 
 export default function Works() {
   const [filter, setFilter] = useState("All");
-
-  // 可用的分类（和你 projects.js 的 type 对应）
-  const categories = [
-    "All",
-    "Web Map",
-    "Collaborative Project",
-    "Static Cartography",
-    "StoryMap",
-    "Cartographic Style Study"
-  ];
+  const categories = ["All", ...new Set(projects.map((project) => project.type))];
 
   const filteredProjects =
     filter === "All"
       ? projects
-      : projects.filter((p) => p.type === filter);
+      : projects.filter((project) => project.type === filter);
 
   return (
-    <div className="py-5">
-      <div className="container">
-        <h1 className="mb-3">Works</h1>
-
-        {/* Filter */}
-        <div className="d-flex flex-wrap gap-2 mb-4">
-          {categories.map((c) => (
-            <button
-              key={c}
-              onClick={() => setFilter(c)}
-              className={`btn btn-sm ${
-                filter === c ? "btn-primary" : "btn-outline-secondary"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
+    <>
+      <header className="page-hero">
+        <div className="container">
+          <div className="row align-items-end g-4">
+            <div className="col-12 col-lg-8">
+              <p className="eyebrow">Portfolio · 2022–2026</p>
+              <h1 className="page-title">
+                Selected <em>work.</em>
+              </h1>
+              <p className="page-lead">
+                Interactive tools, cartographic experiments, and spatial
+                systems built to answer a question—not just display a layer.
+              </p>
+            </div>
+            <div className="col-12 col-lg-4">
+              <div className="page-stat">
+                <strong>{String(projects.length).padStart(2, "0")}</strong>
+                <span>projects across mapping, analysis, and interface design</span>
+              </div>
+            </div>
+          </div>
         </div>
+      </header>
 
-        {/* Grid */}
-        <div className="row g-4">
-          {filteredProjects.map((p) => (
-            <div className="col-12 col-md-6 col-lg-4" key={p.slug}>
-              <Link
-                to={`/works/${p.slug}`}
-                className="text-decoration-none text-reset"
+      <section className="works-index">
+        <div className="container">
+          <div className="filter-row" aria-label="Filter projects">
+            {categories.map((category) => (
+              <button
+                key={category}
+                onClick={() => setFilter(category)}
+                className={`filter-pill ${filter === category ? "active" : ""}`}
+                type="button"
               >
-                <div className="card card-hover h-100">
-                  {p.cover && (
+                {category}
+              </button>
+            ))}
+          </div>
+
+          <div className="works-grid">
+            {filteredProjects.map((project, index) => (
+              <Link
+                to={`/works/${project.slug}`}
+                className="works-grid-card"
+                key={project.slug}
+              >
+                <div className="works-grid-card__media">
+                  {project.cover ? (
                     <img
-                      src={p.cover}
-                      className="card-img-top"
-                      alt={p.title}
-                      style={{ height: "200px", objectFit: "cover" }}
+                      src={project.cover}
+                      alt={project.title}
+                      loading={index < 3 ? "eager" : "lazy"}
+                      style={{
+                        objectPosition: project.coverPosition || "center"
+                      }}
                     />
-                  )}
-
-                  <div className="card-body d-flex flex-column">
-                    <div className="mb-2">
-                      <span className="badge text-bg-light me-2">{p.type}</span>
-                      <span className="text-secondary small">{p.year}</span>
+                  ) : (
+                    <div className="works-grid-card__placeholder">
+                      {project.type}
                     </div>
+                  )}
+                  <span className="works-grid-card__index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
 
-                    <h2 className="h6">{p.title}</h2>
-                    <p className="text-secondary small flex-grow-1">
-                      {p.description}
-                    </p>
+                <div className="works-grid-card__body">
+                  <div className="project-card__meta">
+                    <span>{project.type}</span>
+                    <span>{project.year}</span>
                   </div>
+                  <h2>{project.title}</h2>
+                  <p>{project.description}</p>
+                  <span className="project-card__cta">
+                    View project
+                    <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                  </span>
                 </div>
               </Link>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        {/* Empty state */}
-        {filteredProjects.length === 0 && (
-          <p className="text-secondary mt-4">
-            No projects in this category.
-          </p>
-        )}
-      </div>
-    </div>
+          {filteredProjects.length === 0 && (
+            <p className="empty-state">No projects in this category yet.</p>
+          )}
+        </div>
+      </section>
+    </>
   );
 }

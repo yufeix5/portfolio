@@ -1,5 +1,100 @@
 // src/data/blogs.js
+import nycExplorerOverview from "../assets/img/nyc-context/explorer-overview.jpg";
+import nycExplorerRanking from "../assets/img/nyc-context/explorer-ranking.jpg";
+import nycExplorerDetail from "../assets/img/nyc-context/explorer-building-detail.jpg";
+import nycCoverageMap from "../assets/img/nyc-context/coverage-map.png";
+
 export const blogs = [
+  {
+    slug: "designing-nyc-rental-context-explorer",
+    title: "Designing a Rental Search That Shows Its Work",
+    date: "Dec 10, 2026",
+    tags: ["GIS Practicum", "Decision Support", "PostGIS", "Web Mapping"],
+    readingTime: "8 min read",
+    excerpt:
+      "How I turned a plain-language rental request into an explainable map, why place resolution had to stay deterministic, and what changed when every recommendation had to show its evidence.",
+    cover: nycExplorerOverview,
+    content: [
+      {
+        type: "lead",
+        text: "A rental search can feel precise while hiding almost everything that matters. Rent is visible; the 12-minute walk to a train entrance, the noise reports on the next block, the flood exposure, and the neighborhood burden behind the listing usually are not."
+      },
+      {
+        type: "p",
+        text: "NYC Rental Context Explorer began with a simple question: what would rental search look like if it treated context as part of the listing, rather than as an afterthought? The answer became a GIS practicum project that combines a 10,068-listing snapshot with transit, pedestrian, environmental, and neighborhood data."
+      },
+      {
+        type: "image",
+        src: nycExplorerOverview,
+        alt: "NYC Rental Context Explorer with a natural-language request, ranked buildings, and map",
+        caption: "The explorer pairs an editable request and ranked list with a map that keeps spatial context visible."
+      },
+      { type: "h2", text: "Start with a decision, not a dashboard" },
+      {
+        type: "p",
+        text: "The initial temptation was to build another exploratory map: many layers, many controls, and a legend that required a manual. But a renter does not wake up wanting to operate a GIS. They want to know which buildings are plausible, which trade-offs they are accepting, and what evidence they should verify before a tour."
+      },
+      {
+        type: "callout",
+        title: "The design brief",
+        text: "Accept a natural-language request. Make every parsed condition editable. Never guess an ambiguous place. Rank buildings with a score users can inspect and reweight. Keep the map and the evidence visible at the same time."
+      },
+      {
+        type: "p",
+        text: "That brief shaped the two-pane interface. The left side is a decision sequence: request, parsed criteria, ranking, then buildings. The right side remains spatial throughout. Opening a building does not navigate away; it slides an evidence sheet over the map, preserving the relationship between the address and its surroundings."
+      },
+      { type: "h2", text: "Language can be flexible; place resolution cannot" },
+      {
+        type: "p",
+        text: "The language model is useful for translating messy prose into structured search parameters. It is not allowed to invent geography. A separate gazetteer resolves 445 subway station complexes, 197 neighborhoods, parks, community districts, and addresses. If a name could mean more than one place, the interface asks the user to choose."
+      },
+      {
+        type: "quote",
+        text: "The model can interpret intent. It should not be trusted with the location."
+      },
+      {
+        type: "p",
+        text: "This separation made the whole system easier to debug and explain. Parsing errors are visible as chips; spatial errors fail closed instead of producing a confident but wrong result. Every downstream score uses deterministic rules over explicit places."
+      },
+      { type: "image", src: nycExplorerRanking, alt: "Parsed search criteria and ranked building results", caption: "Parsed conditions stay visible and editable. The ranking is a consequence of those criteria, not a hidden recommendation." },
+      { type: "h2", text: "Turn spatial analysis into readable evidence" },
+      {
+        type: "p",
+        text: "The ranking combines price fit, transit access or commute time, safety indicators, neighborhood liveliness, noise, sanitation, and street conditions. Users can change the weight of each dimension. The point is not to discover one universal best building, but to make different definitions of “good” inspectable."
+      },
+      {
+        type: "p",
+        text: "Walking distances follow the OpenStreetMap pedestrian network rather than straight lines. Commute estimates use weekday MTA GTFS schedules and include walking, waiting, transfers, and the final walk. Reported crime, 311 complaints, flood exposure, parks, groceries, and the neighborhood Total Living Burden Index add context at the building level."
+      },
+      {
+        type: "p",
+        text: "The interface translates those calculations into three layers: compact facts, plain-language cautions, and expandable methodology. A user can read “noise reports are higher than at 93% of listed buildings” without opening a statistics panel, but can still inspect the score breakdown when they want to."
+      },
+      { type: "image", src: nycExplorerDetail, alt: "Building detail sheet with context facts and score explanation", caption: "The detail sheet organizes evidence around the questions a renter is likely to ask next: What is it like? What should I verify? How was this scored?" },
+      { type: "h2", text: "Uncertainty belongs in the interface" },
+      {
+        type: "p",
+        text: "The listing snapshot is uneven. Manhattan has far more records than some outer-borough neighborhoods, and the interface says so when a search returns nothing. A missing value is not treated as a zero. The map coverage view makes the limits of recommendation visible rather than leaving the user to infer them from a sparse result set."
+      },
+      { type: "image", src: nycCoverageMap, alt: "Map showing rental listing coverage across New York City", caption: "Coverage is part of the product. Sparse neighborhoods need an explicit explanation, not an empty state that implies there is nothing there." },
+      { type: "h2", text: "What I would carry into the next version" },
+      {
+        type: "list",
+        items: [
+          "Keep spatial operations deterministic and audit the inputs, not only the model output.",
+          "Design explanation and ranking together; explainability added after scoring usually feels bolted on.",
+          "Treat mobile as a change in reading order, not a compressed desktop layout.",
+          "Show coverage and missingness as first-class information.",
+          "Give users direct controls over trade-offs instead of hiding them behind one final score."
+        ]
+      },
+      {
+        type: "p",
+        text: "The larger lesson is that decision-support mapping is not about replacing judgment with a score. It is about giving judgment better material. The strongest version of this project is not one that tells someone where to live. It is one that helps them ask sharper questions before they tour."
+      }
+    ],
+    relatedProject: "nyc-rental-context-explorer"
+  },
   {
     slug: "beyond-rent-burden",
     title: "Beyond Rent Burden: Rethinking Urban Affordability in New York City",

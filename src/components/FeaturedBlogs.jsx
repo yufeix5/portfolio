@@ -1,4 +1,3 @@
-// src/components/FeaturedBlogs.jsx
 import { Link } from "react-router-dom";
 import { blogs } from "../data/blogs";
 
@@ -6,44 +5,51 @@ export default function FeaturedBlogs({ limit = 2 }) {
   const items = blogs.slice(0, limit);
 
   return (
-    <section className="py-5 bg-light">
+    <section className="content-section writing-preview-section">
       <div className="container">
-        <div className="d-flex align-items-end justify-content-between mb-3">
-          <h2 className="section-title mb-0">Recent posts</h2>
-          <Link className="link-primary text-decoration-none" to="/blog">
-            View all →
+        <div className="section-heading section-heading--split">
+          <div>
+            <p className="eyebrow">Notes from the making</p>
+            <h2>Writing about maps, systems, and decisions.</h2>
+          </div>
+          <Link className="section-link" to="/blog">
+            All writing <i className="bi bi-arrow-right" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="row g-3">
-          {items.map((post) => (
-            <div className="col-12 col-md-6" key={post.slug}>
-              <Link
-                to={`/blog/${post.slug}`}
-                className="text-decoration-none text-reset"
-              >
-                <article className="card card-hover h-100">
-                  <div className="card-body">
-                    {/* meta */}
-                    <div className="d-flex gap-2 align-items-center mb-2">
-                      {post.tags?.[0] && (
-                        <span className="badge text-bg-light">
-                          {post.tags[0]}
-                        </span>
-                      )}
-                      <span className="text-secondary small">
-                        {post.date}
-                      </span>
-                    </div>
+        <div className="writing-preview-grid">
+          {items.map((post, index) => (
+            <Link
+              className={`writing-card ${index === 0 ? "writing-card--lead" : ""} ${
+                post.cover ? "" : "writing-card--text"
+              }`}
+              to={`/blog/${post.slug}`}
+              key={post.slug}
+            >
+              {post.cover ? (
+                <div className="writing-card__media">
+                  <img src={post.cover} alt="" loading="lazy" />
+                </div>
+              ) : (
+                <div className="writing-card__texture" aria-hidden="true">
+                  <span>FIELD</span>
+                  <span>NOTES</span>
+                </div>
+              )}
 
-                    <h3 className="h5">{post.title}</h3>
-                    <p className="text-secondary mb-0">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                </article>
-              </Link>
-            </div>
+              <div className="writing-card__body">
+                <div className="writing-card__meta">
+                  <span>{post.tags?.[0]}</span>
+                  <span>{post.readingTime || post.date}</span>
+                </div>
+                <h3>{post.title}</h3>
+                <p>{post.excerpt}</p>
+                <span className="writing-card__cta">
+                  Read the story
+                  <i className="bi bi-arrow-right" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
       </div>

@@ -3,17 +3,15 @@ import { projects } from "../data/projects";
 
 export default function WorkDetail() {
   const { slug } = useParams();
-  const project = projects.find((p) => p.slug === slug);
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     return (
-      <div className="py-5">
-        <div className="container">
-          <p className="text-secondary">Project not found.</p>
-          <Link to="/works" className="text-decoration-none">
-            ← Back to Works
-          </Link>
-        </div>
+      <div className="container page-hero">
+        <p className="page-lead">Project not found.</p>
+        <Link className="section-link" to="/works">
+          Back to work <i className="bi bi-arrow-right" aria-hidden="true" />
+        </Link>
       </div>
     );
   }
@@ -21,165 +19,170 @@ export default function WorkDetail() {
   const hasLinks = Array.isArray(project.links) && project.links.length > 0;
   const hasImages = Array.isArray(project.images) && project.images.length > 0;
   const hasTools = Array.isArray(project.tools) && project.tools.length > 0;
-
+  const hasFacts = Array.isArray(project.facts) && project.facts.length > 0;
   const isStatic = project.type === "Static Cartography";
 
-  // Split writeup into paragraphs (blank line = new paragraph)
   const paragraphs = String(project.writeup || "")
     .trim()
     .split(/\n\s*\n/)
-    .map((p) => p.trim())
+    .map((paragraph) => paragraph.trim())
     .filter(Boolean);
 
   return (
-    <div className="py-5">
-      <div className="container">
-        <Link to="/works" className="text-decoration-none text-secondary small">
-          ← Back to Works
-        </Link>
+    <article className="work-detail">
+      <header className="detail-hero">
+        <div className="container">
+          <Link className="back-link" to="/works">
+            <i className="bi bi-arrow-left" aria-hidden="true" />
+            All work
+          </Link>
 
-        {/* Header / Hero */}
-        <div className="work-hero mt-3">
-          <div className="row g-4 align-items-start">
-            <div className="col-12 col-lg-7">
-              <h1 className="display-6 mb-2">{project.title}</h1>
-
-              <div className="d-flex flex-wrap gap-2 align-items-center mb-3">
-                <span className="badge text-bg-light">{project.type}</span>
-                <span className="text-secondary small">{project.year}</span>
-                {project.lab && (
-                  <span className="text-secondary small">· {project.lab}</span>
-                )}
-              </div>
-
-              {project.description && (
-                <p className="lead text-secondary mb-0">{project.description}</p>
-              )}
+          <div className="detail-heading-grid">
+            <div>
+              <p className="eyebrow">
+                {project.type} · {project.year}
+              </p>
+              <h1>{project.title}</h1>
+              <p className="detail-lead">{project.description}</p>
             </div>
 
-            <div className="col-12 col-lg-5">
-              <div className="card shadow-sm">
-                {project.cover && (
-                  <img
-                    src={project.cover}
-                    className="card-img-top"
-                    alt={`${project.title} cover`}
-                    style={{ maxHeight: 260, objectFit: "cover" }}
-                  />
-                )}
-
-                <div className="card-body">
-                  <div className="small text-secondary">Role</div>
-                  <div className="fw-semibold">{project.role || "—"}</div>
-
-                  {/* Links */}
-                  {hasLinks && (
-                    <div className="mt-3 d-flex flex-wrap gap-2">
-                      {project.links.map((l) => {
-                        const url = l?.url || "";
-                        const label = l?.label || "Link";
-
-                        const isLocalPdf =
-                          typeof url === "string" &&
-                          url.startsWith("/file/") &&
-                          url.toLowerCase().endsWith(".pdf");
-
-                        return (
-                          <a
-                            key={url + label}
-                            href={url}
-                            className="btn btn-sm btn-outline-secondary"
-                            {...(isLocalPdf
-                              ? { download: true }
-                              : { target: "_blank", rel: "noopener" })}
-                          >
-                            {label} →
-                          </a>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {/* Tools */}
-                  {hasTools && (
-                    <>
-                      <hr className="my-3" />
-                      <div className="small text-secondary mb-2">Tools</div>
-                      <div className="d-flex flex-wrap gap-2">
-                        {project.tools.map((t) => (
-                          <span
-                            key={t}
-                            className="badge badge-soft rounded-pill"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-              </div>
+            <div className="detail-actions">
+              {project.blogSlug && (
+                <Link
+                  className="btn-brand"
+                  to={`/blog/${project.blogSlug}`}
+                >
+                  Read the build story
+                  <i className="bi bi-arrow-right" aria-hidden="true" />
+                </Link>
+              )}
+              {hasLinks &&
+                project.links.map((link) => (
+                  <a
+                    className="btn-ghost"
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    key={link.label}
+                  >
+                    {link.label}
+                    <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                  </a>
+                ))}
             </div>
           </div>
-        </div>
 
-        {/* Overview (full width; no sidebar card) */}
-        <div className="row g-5 mt-4">
-          <div className="col-12">
-            <h2 className="section-title">Project Overview</h2>
-
-            <div className="work-prose text-secondary">
-              {paragraphs.length > 0 ? (
-                paragraphs.map((para, i) => <p key={i}>{para}</p>)
-              ) : (
-                <p className="text-secondary">—</p>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Images:
-            - Static Cartography => Map (single large)
-            - Others => Screenshots (grid)
-        */}
-        {hasImages && isStatic && (
-          <div className="mt-5">
-            <h2 className="section-title">Map</h2>
-
-            <figure className="work-figure">
-              <a href={project.images[0]} target="_blank" rel="noopener">
-                <img
-                  src={project.images[0]}
-                  alt={project.title}
-                  className="img-fluid"
-                />
-              </a>
+          {project.cover && (
+            <figure className="detail-cover">
+              <img
+                src={project.cover}
+                alt={`${project.title} cover`}
+                style={{ objectPosition: project.coverPosition || "center" }}
+              />
             </figure>
-          </div>
-        )}
+          )}
 
-        {hasImages && !isStatic && (
-          <div className="mt-5">
-            {/* <h2 className="section-title">Screenshots</h2> */}
-
-            <div className="row g-3">
-              {project.images.map((src, i) => (
-                <div className="col-12 col-md-6" key={src}>
-                  <figure className="work-figure">
-                    <a href={src} target="_blank" rel="noopener">
-                      <img
-                        src={src}
-                        alt={`${project.title} screenshot ${i + 1}`}
-                        className="img-fluid"
-                      />
-                    </a>
-                  </figure>
+          {hasFacts && (
+            <div className="fact-grid">
+              {project.facts.map((fact) => (
+                <div className="fact" key={fact.label}>
+                  <strong>{fact.value}</strong>
+                  <span>{fact.label}</span>
                 </div>
               ))}
             </div>
+          )}
+        </div>
+      </header>
+
+      <div className="container detail-content-grid">
+        <aside className="detail-sidebar">
+          <div className="sidebar-block">
+            <span className="eyebrow">Role</span>
+            <p>{project.role || "—"}</p>
           </div>
-        )}
+          <div className="sidebar-block">
+            <span className="eyebrow">Context</span>
+            <p>{project.lab || `${project.type} · ${project.year}`}</p>
+          </div>
+          {hasTools && (
+            <div className="sidebar-block">
+              <span className="eyebrow">Methods &amp; tools</span>
+              <div className="stack-list">
+                {project.tools.map((tool) => (
+                  <span key={tool}>{tool}</span>
+                ))}
+              </div>
+            </div>
+          )}
+        </aside>
+
+        <div className="detail-main">
+          <section>
+            <p className="eyebrow">Project overview</p>
+            <div className="project-prose">
+              {paragraphs.length ? (
+                paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+                ))
+              ) : (
+                <p>Project details coming soon.</p>
+              )}
+            </div>
+          </section>
+
+          {hasImages && (
+            <section className="gallery-section">
+              <div className="gallery-heading">
+                <div>
+                  <p className="eyebrow">
+                    {isStatic ? "The map" : "Interface & details"}
+                  </p>
+                  <h2>{isStatic ? "Cartographic output" : "Selected screens"}</h2>
+                </div>
+                {project.images.length > 1 && (
+                  <span className="gallery-count">
+                    {String(project.images.length).padStart(2, "0")} views
+                  </span>
+                )}
+              </div>
+
+              <div className="project-gallery">
+                {project.images.map((src, index) => {
+                  const layout = project.imageLayouts?.[index] || "standard";
+                  const caption = project.imageCaptions?.[index];
+                  return (
+                    <figure
+                      className={`gallery-item gallery-item--${layout}`}
+                      key={src}
+                    >
+                      <a href={src} target="_blank" rel="noopener noreferrer">
+                        <img
+                          src={src}
+                          alt={`${project.title} view ${index + 1}`}
+                          loading={index === 0 ? "eager" : "lazy"}
+                        />
+                      </a>
+                      {caption && <figcaption>{caption}</figcaption>}
+                    </figure>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          <div className="detail-footer-cta">
+            <div>
+              <p className="eyebrow">Keep exploring</p>
+              <h2>See more spatial work.</h2>
+            </div>
+            <Link className="btn-brand" to="/works">
+              Back to portfolio
+              <i className="bi bi-arrow-right" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
